@@ -233,7 +233,7 @@ function walkLoop(ts){
   }
   walkFrame=requestAnimationFrame(walkLoop);
 }
-addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d','W','A','S','D'].includes(e.key)){const target=e.target;if(target?.matches('input,textarea,select,[contenteditable="true"]'))return;walkKeys.add(e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase());e.preventDefault();if(!walkFrame)walkFrame=requestAnimationFrame(walkLoop)}});
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d','W','A','S','D'].includes(e.key)){const target=e.target;if(target?.matches('input,textarea,select,[contenteditable="true"]'))return;const key=e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase();walkKeys.add(key);e.preventDefault();if(!e.repeat){const p=$('#player');let x=parseFloat(p.style.left)||8,y=parseFloat(p.style.top)||73;if(key==='ArrowLeft'||key==='a'){x-=3;p.style.transform='scaleX(-1)'}if(key==='ArrowRight'||key==='d'){x+=3;p.style.transform='scaleX(1)'}if(key==='ArrowUp'||key==='w')y-=3;if(key==='ArrowDown'||key==='s')y+=3;p.style.left=`${Math.max(1,Math.min(93,x))}%`;p.style.top=`${Math.max(3,Math.min(82,y))}%`;p.classList.add('is-walking');setTimeout(()=>{if(!walkKeys.size)p.classList.remove('is-walking')},250)}if(!walkFrame)walkFrame=requestAnimationFrame(walkLoop)}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase();walkKeys.delete(k)});
 addEventListener('blur',()=>walkKeys.clear());
 const stepa=$('#player');let draggingPlayer=false;
