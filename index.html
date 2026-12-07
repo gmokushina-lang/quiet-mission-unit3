@@ -1,3 +1,4 @@
+Warning: fs was declared with const; use let for reassignable variables.
 <!doctype html>
 <html lang="en">
 <head>
@@ -133,33 +134,87 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 @media(max-width:800px){.modal-wrap{inset:78px 12px 78px auto;width:min(400px,46vw)}.modal-wrap.note-left{left:12px;right:auto}.modal-wrap.note-right{left:auto;right:12px}}
 @media(max-width:560px){.modal-wrap,.modal-wrap.note-left,.modal-wrap.note-right{inset:auto 8px 60px 8px;width:auto;height:min(53dvh,440px)}.modal{transform:none;border-radius:15px;box-shadow:0 12px 40px #02090b99}.modal-head{padding:14px 13px 9px}.modal-body{padding:10px 12px 12px}.instruction{font-size:14px}.model{font-size:13px}.task-area>div[style]{font-size:13px}.choice{font-size:13px;padding:6px 8px;min-height:34px}.player{width:54px}}
 </style>
+<style>
+/* Door-to-door apartment exploration */
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.board-head span:first-child,.board-head span:last-child{font-size:10px;letter-spacing:.04em;opacity:1;color:#d9fffa}
+.portal{position:absolute;z-index:6;border:0;border-radius:4px;padding:0;background:transparent;cursor:pointer;transform-style:preserve-3d;perspective:400px}
+.portal:hover,.portal:focus-visible{outline:2px solid #fff9;box-shadow:0 0 0 5px #ffcf6655,0 0 24px #ffcf6688}
+.portal.locked:after{content:"🔒";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(16px,2vw,25px);padding:3px 5px;border-radius:9px;background:#102633e8;box-shadow:0 3px 12px #0007;animation:lockPulse 2.2s ease-in-out infinite}
+.portal.locked:hover:after{filter:brightness(1.3)}
+.portal.is-open:before{content:"";position:absolute;inset:3% 12%;border:2px solid #81512a;border-radius:3px;background:linear-gradient(90deg,#9a5f2d,#c1884b 18%,#91582d 85%);box-shadow:inset 4px 0 #e1b776,0 0 22px #ffd276aa;transform-origin:left center;animation:doorSwing .55s ease-out forwards}
+.portal.is-open:after{content:"";position:absolute;inset:-8% -18%;border-radius:8px;box-shadow:0 0 0 2px #fff3,0 0 28px #ffe19a99;pointer-events:none}
+@keyframes doorSwing{to{transform:rotateY(-62deg)}}@keyframes lockPulse{50%{box-shadow:0 0 0 6px #ffd36325,0 3px 12px #0007}}
+.portal.bump{animation:doorBump .25s ease-in-out 2}@keyframes doorBump{25%{translate:-3px 0}75%{translate:3px 0}}
+.clue-object,.hide-spot{position:absolute;z-index:7;border:1px solid transparent;border-radius:12px;padding:0;background:transparent;cursor:help;touch-action:manipulation}
+.clue-object:hover,.clue-object:focus-visible{outline:2px solid #fff8;background:#ffdc6240;box-shadow:0 0 0 5px #ffda6940,0 0 28px #ffda6980}
+.clue-object.found{cursor:default;outline:1px solid #b7ffe173;background:#6af3bb21;box-shadow:0 0 18px #76ffbc77}
+.clue-object.found:after{content:"✦";position:absolute;right:5px;top:3px;color:#e8ff9b;font-size:20px;text-shadow:0 2px 8px #000}
+.hide-spot:hover,.hide-spot:focus-visible{outline:2px dashed #b6f9e6;background:#29e9cc26;box-shadow:0 0 20px #49efd455}
+.hide-spot:hover:after{content:"🙈";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;filter:drop-shadow(0 3px 4px #0007)}
+.player{position:absolute;left:52%;top:48%;width:clamp(48px,6.4vw,92px);height:clamp(68px,11vw,128px);z-index:11;background:url('assets/stepa.png') center/contain no-repeat;filter:drop-shadow(0 7px 7px #1119);cursor:grab;touch-action:none;user-select:none;transition:left .28s ease,top .28s ease,transform .15s,opacity .2s;}
+.player.is-walking{background-image:url('assets/stepa-walk-v2.png');background-size:200% 200%;animation:stepaWalk .7s steps(1,end) infinite,bodyBob .18s ease-in-out infinite alternate}
+@keyframes stepaWalk{0%{background-position:0 0}25%{background-position:100% 0}50%{background-position:0 100%}75%{background-position:100% 100%}100%{background-position:0 0}}
+@keyframes bodyBob{to{translate:0 -3px}}
+.player.is-hidden{opacity:0;visibility:hidden}
+.neighbor{position:absolute;left:8%;top:12%;right:auto;width:clamp(100px,17vw,224px);height:clamp(64px,11vw,124px);z-index:10;pointer-events:none;filter:drop-shadow(0 6px 6px #1117);transition:left 1s ease,top 1s ease,transform .25s}
+.grandpa-sleep{position:absolute;inset:0;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:center;animation:sleepBob 2.5s ease-in-out infinite}
+@keyframes sleepBob{50%{translate:0 3px;scale:1.01}}
+.grandpa-walk{display:none;position:absolute;left:12%;bottom:0;width:76%;height:100%;background:url('assets/grandpa-walk.png') 0 0/200% 200% no-repeat;filter:drop-shadow(0 4px 4px #1116)}
+.neighbor.awake .grandpa-sleep,.neighbor.caught .grandpa-sleep{display:none}.neighbor.awake .grandpa-walk{display:block;animation:grandpaWalk .85s steps(1,end) infinite,bodyBob .2s ease-in-out infinite alternate}
+@keyframes grandpaWalk{0%{background-position:0 0}25%{background-position:100% 0}50%{background-position:0 100%}75%{background-position:100% 100%}100%{background-position:0 0}}
+.zzz{position:absolute;right:4%;top:-22%;font-size:22px;font-style:normal;animation:zzzFloat 1.8s ease-in-out infinite}
+@keyframes zzzFloat{to{translate:9px -12px;opacity:.35}}
+.neighbor-bubble{z-index:12}
+.game-toast{position:absolute;left:50%;top:12%;z-index:16;max-width:min(420px,70vw);padding:10px 16px;border:1px solid #ffffff7c;border-radius:14px;background:#f8fffbeb;color:#173b45;font-size:14px;font-weight:900;box-shadow:0 8px 26px #0005;opacity:0;transform:translate(-50%,-8px);transition:.2s;pointer-events:none;text-align:center}
+.game-toast.show{opacity:1;transform:translate(-50%,0)}
+.inventory .legend{font-size:11px}
+@media(max-width:700px){.board-head{left:7px;top:7px;padding:7px 9px;gap:8px;max-width:70vw}.board-head span:first-child,.board-head span:last-child{font-size:8px}.portal.locked:after{font-size:17px}.neighbor{width:100px;height:76px}.game-toast{top:14%;font-size:12px}}
+</style>
 </head>
 <body>
 <main class="shell">
   <header class="top">
     <div class="logo">▶</div><div class="brand"><strong>QUIET MISSION</strong><small>Unit 3 · A day in the life</small></div>
-    <div class="stats"><div class="pill">FOUND <span id="count">0</span> / 8<div class="meter"><i id="progress" style="width:0%"></i></div></div><div class="pill">NEIGHBOR <span id="mood">😴</span><div class="steps"><i id="n1"></i><i id="n2"></i><i id="n3"></i><i id="n4"></i></div></div><button class="btn soft" id="soundBtn" title="Toggle sound">♫</button></div>
+    <div class="stats"><div class="pill">CLUES <span id="count" class="visually-hidden">0</span><div class="meter"><i id="progress" style="width:0%"></i></div></div><div class="pill">GRANDPA <span id="mood">💤</span></div><button class="btn soft" id="soundBtn" title="Toggle sound">♫</button></div>
   </header>
   <div class="layout">
     <section class="board">
-      <div class="board-head"><span>MOVE · ARROWS / WASD</span><span>FIND THE CLUES</span></div>
+      <div class="board-head"><span>MOVE · ARROWS / WASD · H TO HIDE</span><span>CLICK DOORS / OBJECTS</span></div>
       <div class="map" id="map">
         <img class="bg" src="assets/apartment.png" alt="A cutaway apartment with several floors">
         <div class="shade"></div>
-        <span class="floor-tag" style="top:3%;">UPSTAIRS</span><span class="floor-tag" style="top:37%;">MAIN FLOOR</span><span class="floor-tag" style="top:72%;">DOWNSTAIRS</span>
-        <button class="hotspot" data-room="bedroom" style="left:5%;top:5%;width:32%;height:29%"><i class="dot">1</i><span>🛏️ Bedroom</span></button>
-        <button class="hotspot" data-room="bathroom" style="left:65%;top:5%;width:30%;height:29%"><i class="dot">2</i><span>🚿 Bathroom</span></button>
-        <button class="hotspot" data-room="study" style="left:5%;top:38%;width:38%;height:27%"><i class="dot">3</i><span>📚 Study</span></button>
-        <button class="hotspot" data-room="hall" style="left:44%;top:36%;width:20%;height:31%"><i class="dot">4</i><span>🚪 Hall</span></button>
-        <button class="hotspot" data-room="storage" style="left:66%;top:38%;width:28%;height:26%"><i class="dot">5</i><span>🧰 Storage</span></button>
-        <button class="hotspot" data-room="living" style="left:5%;top:68%;width:42%;height:27%"><i class="dot">6</i><span>📺 Living room</span></button>
-        <button class="hotspot" data-room="kitchen" style="left:64%;top:68%;width:31%;height:27%"><i class="dot">7</i><span>🍳 Kitchen</span></button>
-        <button class="hotspot" data-room="balcony" style="left:1%;top:69%;width:13%;height:25%"><i class="dot">8</i><span>🔊 Sounds</span></button>
-        <img class="player" id="player" src="assets/stepa.png" alt="Stepa, the player character" draggable="false">
-        <img class="neighbor" id="neighbor" src="assets/neighbor.png" alt="The sleepy neighbor">
+        <button class="portal" data-door="bedroom" aria-label="Enter or leave" title="Enter / exit" style="left:51.5%;top:9%;width:7%;height:24%"></button>
+        <button class="portal locked" data-door="bathroom" aria-label="Locked door" title="Locked" style="left:61%;top:8%;width:7%;height:24%"></button>
+        <button class="portal locked" data-door="study" aria-label="Locked door" title="Locked" style="left:45%;top:38%;width:7%;height:24%"></button>
+        <button class="portal" data-door="hall" aria-label="Stairs" title="Stairs" style="left:52%;top:45%;width:12%;height:18%"></button>
+        <button class="portal locked" data-door="storage" aria-label="Locked door" title="Locked" style="left:73%;top:38%;width:7%;height:24%"></button>
+        <button class="portal locked" data-door="living" aria-label="Locked door" title="Locked" style="left:48%;top:70%;width:7%;height:24%"></button>
+        <button class="portal locked" data-door="kitchen" aria-label="Locked door" title="Locked" style="left:62%;top:70%;width:7%;height:24%"></button>
+        <button class="portal locked" data-door="balcony" aria-label="Locked door" title="Locked" style="left:18%;top:72%;width:7%;height:22%"></button>
+
+        <button class="clue-object" data-object="bedroom" aria-label="Inspect object" style="left:31%;top:21%;width:8%;height:10%"></button>
+        <button class="clue-object" data-object="bathroom" aria-label="Inspect object" style="left:79%;top:15%;width:8%;height:11%"></button>
+        <button class="clue-object" data-object="study" aria-label="Inspect object" style="left:29%;top:43%;width:12%;height:16%"></button>
+        <button class="clue-object" data-object="hall" aria-label="Inspect object" style="left:55%;top:38%;width:8%;height:9%"></button>
+        <button class="clue-object" data-object="storage" aria-label="Inspect object" style="left:80%;top:43%;width:12%;height:15%"></button>
+        <button class="clue-object" data-object="living" aria-label="Inspect object" style="left:41%;top:80%;width:8%;height:10%"></button>
+        <button class="clue-object" data-object="kitchen" aria-label="Inspect object" style="left:87%;top:73%;width:10%;height:18%"></button>
+        <button class="clue-object" data-object="balcony" aria-label="Inspect object" style="left:5%;top:78%;width:8%;height:13%"></button>
+
+        <button class="hide-spot" data-hide="bedroom" aria-label="Hide" style="left:22%;top:22%;width:10%;height:10%"></button>
+        <button class="hide-spot" data-hide="storage" aria-label="Hide" style="left:83%;top:53%;width:10%;height:8%"></button>
+        <button class="hide-spot" data-hide="living" aria-label="Hide" style="left:25%;top:82%;width:12%;height:10%"></button>
+
+        <div class="player" id="player" role="img" aria-label="Stepa"></div>
+        <div class="neighbor asleep" id="neighbor" role="img" aria-label="Grandpa asleep">
+          <img class="grandpa-sleep" src="assets/grandpa-sleep.png" alt="">
+          <span class="grandpa-walk" aria-hidden="true"></span><i class="zzz" aria-hidden="true">💤</i>
+        </div>
         <div class="neighbor-bubble" id="neighborBubble" aria-live="polite">Shh… is someone in the apartment?</div>
+        <div class="game-toast" id="gameToast" aria-live="polite"></div>
       </div>
-      <div class="inventory"><strong>INVENTORY</strong><span class="token" data-token="clock">🕒</span><span class="token" data-token="day">📅</span><span class="token" data-token="routine">🪥</span><span class="token" data-token="robot">🤖</span><span class="token" data-token="book">📖</span><span class="token" data-token="suit">🧑‍🚀</span><span class="token" data-token="space">🚀</span><span class="token" data-token="badge">⭐</span><span class="legend" id="inventoryHint">Find 8 tokens to complete Sally’s day</span></div>
+      <div class="inventory"><strong>FOUND</strong><span class="token" data-token="clock">🕒</span><span class="token" data-token="day">📅</span><span class="token" data-token="routine">🪥</span><span class="token" data-token="robot">🤖</span><span class="token" data-token="book">📖</span><span class="token" data-token="suit">🧑‍🚀</span><span class="token" data-token="space">🚀</span><span class="token" data-token="badge">⭐</span><span class="legend" id="inventoryHint">Hidden clues</span></div>
     </section>
     <aside class="side">
       <section class="sidecard mission"><div class="eyebrow" id="missionEyebrow">YOUR MISSION</div><h1 class="mission-title" id="missionTitle">Help Sally get ready for her spacewalk</h1><p id="missionText">Explore the apartment, find the tokens and speak English. You can try again whenever you need.</p><div class="actions"><button class="btn primary" id="startMission">Start mission</button><button class="btn soft" id="howBtn">How to play?</button></div></section>
@@ -169,7 +224,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
   </div>
   <div class="footer">Unit 3 review · Speak your answers aloud</div>
 </main>
-<div class="starter" id="starter"><div class="startbox"><img src="assets/stepa.png" alt="Stepa is ready for the mission"><div><div class="eyebrow">UNIT 3 · ADVENTURE MODE</div><h1>Quiet Mission</h1><p>Walk Stepa through the apartment. Search for clues and help Sally get ready for her spacewalk.</p><p><b>How to play:</b> move with the arrow keys or WASD, or drag Stepa with the mouse. Find a glowing clue, read the note and complete the task aloud.</p><button class="btn primary" id="enterGame">Enter the apartment</button></div></div></div>
+<div class="starter" id="starter"><div class="startbox"><img src="assets/stepa.png" alt="Stepa is ready for the mission"><div><div class="eyebrow">UNIT 3 · ADVENTURE MODE</div><h1>Quiet Mission</h1><p>Help Stepa explore the apartment, find hidden clues and help Sally get ready for her spacewalk.</p><p><b>How to play:</b> click doors to enter and exit. Move with the arrow keys or WASD. Click objects to inspect them. Press H or click a hiding place to hide from Grandpa.</p><button class="btn primary" id="enterGame">Enter the apartment</button></div></div></div>
 <div class="modal-wrap" id="modalWrap"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div class="room-icon" id="roomIcon">🏠</div><div><h2 id="roomTitle">Mission</h2><p id="roomSub">Unit 3</p></div><button class="x" id="closeModal" aria-label="Close">×</button></div><div class="modal-body" id="modalBody"></div></section></div>
 <script>
 const tasks={
@@ -204,7 +259,7 @@ function wireOrder(){const list=$('#orderList');list.querySelectorAll('.order-it
 function complete(key){const t=tasks[key];let ok=true;if(t.kind==='order'||t.kind==='days'){const got=$$('#orderList .order-item').map(x=>x.childNodes[0].textContent.trim());ok=got.join('|')===t.target.join('|');if(t.extra&&!$('#extraInput').value.trim())ok=false;}
 if(['before','grammar','frequency','time','match','sounds'].includes(t.kind)){ok=Object.keys(selected).length>=t.items.length;if(['before','grammar','frequency','time','match'].includes(t.kind))ok=t.items.every((r,i)=>selected[i]===r[1]);if(t.kind==='sounds')ok=Object.keys(selected).length===t.items.length&&t.items.every(r=>selected[r[0]]===r[1]);if(t.kind==='match')ok=ok&&new Set(Object.values(selected)).size===t.items.length;}
 if(!ok){$('#feedback').textContent='Check your choices or the order, then say your answers again 🙂';$('#feedback').style.color='#b75b3e';return;}
-$('#feedback').textContent='Great! Token found. Say the key sentence one more time.';$('#feedback').style.color='#218256';if(!done.has(key)){done.add(key);document.querySelector(`.hotspot[data-room="${key}"]`).classList.add('done');document.querySelector(`.token[data-token="${t.token}"]`).classList.add('found');visits++;update();}setTimeout(()=>$('#modalWrap').classList.remove('open'),850);
+$('#feedback').textContent='Great! Clue found. Say the key sentence one more time.';$('#feedback').style.color='#218256';if(!done.has(key)){done.add(key);document.querySelector(`.portal[data-door="${key}"]`)?.classList.add('clue-done');document.querySelector(`.clue-object[data-object="${key}"]`)?.classList.add('found');document.querySelector(`.token[data-token="${t.token}"]`)?.classList.add('found');visits++;update();}setTimeout(()=>$('#modalWrap').classList.remove('open'),850);
 }
 function movePlayer(btn){const box=$('#map').getBoundingClientRect(),r=btn.getBoundingClientRect();const x=((r.left+r.width/2-box.left)/box.width)*100;const y=((r.top+r.height/2-box.top)/box.height)*100;$('#player').style.left=`${Math.max(2,Math.min(89,x-3))}%`;$('#player').style.top=`${Math.max(4,Math.min(74,y-13))}%`;}
 function advanceNeighbor(){const route=[[51,52],[82,79],[25,51],[72,19],[15,80],[85,51],[50,19],[31,80]];const sayings=['Shh… is someone in the apartment?','I thought I heard something. I’ll check the kitchen…','Hey! Who’s in there?','I should check by the stairs…','I heard something again!','I’ll take a look in the living room…','Is someone upstairs?','All quiet. I’ll keep looking.'];const i=(roomVisits-1)%route.length,[x,y]=route[i],neighbor=$('#neighbor'),bubble=$('#neighborBubble');neighbor.classList.add('is-moving');neighbor.style.left=`${x}%`;neighbor.style.top=`${y}%`;neighbor.style.right='auto';neighbor.style.transform=x<35?'scaleX(-1)':'scaleX(1)';bubble.textContent=sayings[i];bubble.style.left=`${Math.min(69,Math.max(5,x+6))}%`;bubble.style.top=`${Math.max(2,y-9)}%`;bubble.classList.add('show');$('#mood').textContent=roomVisits%3===0?'😳':'👀';for(let j=1;j<=4;j++)$(`#n${j}`).classList.toggle('on',j<=Math.min(4,roomVisits));setTimeout(()=>{neighbor.classList.remove('is-moving');bubble.classList.remove('show');},2300);}
@@ -254,6 +309,45 @@ function openRoom(key){
   setTimeout(()=>wrap.classList.add('open'),800);
 }
 </script>
+<script>
+(function(){
+  var roomNow='hall',grandpaAwake=false,grandpaRoom='bedroom',grandpaIndex=0,hidden=false,toastTimer=0,patrolTimer=0;
+  var openDoors=new Set(['bedroom','hall']),openClues=new Set(['bedroom']);
+  var progression=['bedroom','bathroom','study','hall','storage','living','kitchen','balcony'];
+  var roomBounds={bedroom:[2,0,49,32],bathroom:[62,0,99,32],study:[1,34,48,63],hall:[46,33,66,65],storage:[65,34,99,63],living:[15,65,50,99],kitchen:[61,65,99,99],balcony:[0,65,20,99]};
+  var entries={bedroom:[43,27],bathroom:[67,27],study:[43,57],hall:[55,52],storage:[70,56],living:[44,88],kitchen:[67,88],balcony:[17,87]};
+  var cluePoints={bedroom:[35,26],bathroom:[83,20],study:[35,51],hall:[59,43],storage:[85,51],living:[44,85],kitchen:[92,82],balcony:[9,85]};
+  var hidePoints={bedroom:[27,26],storage:[88,57],living:[31,87]};
+  var route=[{room:'study',x:24,y:44},{room:'hall',x:53,y:47},{room:'storage',x:83,y:43},{room:'living',x:35,y:78},{room:'kitchen',x:75,y:76},{room:'bedroom',x:18,y:13},{room:'bathroom',x:76,y:13},{room:'balcony',x:6,y:75}];
+  var player=$('#player'),grandpa=$('#neighbor'),toast=$('#gameToast');
+  function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2100)}
+  function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+  function currentLimits(){return roomBounds[roomNow]||roomBounds.hall}
+  function clampPlayer(){var b=currentLimits(),x=parseFloat(player.style.left)||52,y=parseFloat(player.style.top)||48;player.style.left=clamp(x,b[0],b[2])+'%';player.style.top=clamp(y,b[1],b[3])+'%'}
+  function moveAt(x,y){player.classList.add('is-walking');player.style.left=x+'%';player.style.top=y+'%';player.style.transform=x<parseFloat(player.style.left||'52')?'scaleX(-1)':'';setTimeout(()=>player.classList.remove('is-walking'),950)}
+  window.movePlayer=function(target){if(typeof target==='number'){moveAt(target,arguments[1]);return}if(target&&target.getBoundingClientRect){var map=$('#map').getBoundingClientRect(),r=target.getBoundingClientRect();moveAt((r.left+r.width/2-map.left)/map.width*100,(r.top+r.height/2-map.top)/map.height*100)}};
+  window.walkLoop=function(ts){if(!walkKeys.size){walkFrame=0;lastWalk=0;player.classList.remove('is-walking');return}if(!lastWalk)lastWalk=ts;var dt=Math.min(40,ts-lastWalk);lastWalk=ts;var x=parseFloat(player.style.left)||52,y=parseFloat(player.style.top)||48,speed=.0075*dt;if(walkKeys.has('ArrowLeft')||walkKeys.has('a')){x-=speed;player.style.transform='scaleX(-1)'}if(walkKeys.has('ArrowRight')||walkKeys.has('d')){x+=speed;player.style.transform=''}if(walkKeys.has('ArrowUp')||walkKeys.has('w'))y-=speed;if(walkKeys.has('ArrowDown')||walkKeys.has('s'))y+=speed;var b=currentLimits();player.style.left=clamp(x,b[0],b[2])+'%';player.style.top=clamp(y,b[1],b[3])+'%';player.classList.add('is-walking');walkFrame=requestAnimationFrame(walkLoop)};
+  window.addEventListener('keydown',function(e){if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d','W','A','S','D'].includes(e.key))setTimeout(clampPlayer,0);if(e.key.toLowerCase()==='h'&&!$('#modalWrap').classList.contains('open')){e.preventDefault();toggleHide()}});
+  player.addEventListener('pointermove',function(){setTimeout(clampPlayer,0)});
+  function setDoorStates(){document.querySelectorAll('.portal[data-door]').forEach(function(btn){var key=btn.dataset.door;if(key==='hall'){btn.classList.remove('locked');btn.setAttribute('aria-label','Open stairs or return to the hall');btn.title='Stairs / hall';return}var locked=!openDoors.has(key);btn.classList.toggle('locked',locked);btn.setAttribute('aria-label',locked?'Locked door':'Enter or exit');btn.title=locked?'Locked':'Enter / exit'})}
+  function unlockAfter(key){var i=progression.indexOf(key),next=progression[i+1];if(!next)return;openClues.add(next);if(next!=='hall')openDoors.add(next);setDoorStates();showToast('A door has unlocked.');}
+  function portalClick(btn){var key=btn.dataset.door;if(key==='hall'){if(roomNow!=='hall'){hidden=false;player.classList.remove('is-hidden');roomNow='hall';moveAt(entries.hall[0],entries.hall[1]);showToast('Back to the hall.')}else showToast('Choose an open door.');return}if(!openDoors.has(key)){btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');showToast('Locked. Find the clue behind an open door.');return}if(roomNow===key){hidden=false;player.classList.remove('is-hidden');roomNow='hall';btn.classList.add('is-open');moveAt(entries.hall[0],entries.hall[1]);setTimeout(()=>btn.classList.remove('is-open'),700);showToast('Back to the hall.');return}if(roomNow!=='hall'){showToast('Use the stairs to return to the hall first.');return}btn.classList.add('is-open');setTimeout(function(){roomNow=key;moveAt(entries[key][0],entries[key][1]);showToast('Explore and inspect the objects.');setTimeout(()=>btn.classList.remove('is-open'),650)},360)}
+  document.querySelectorAll('.portal').forEach(btn=>btn.addEventListener('click',()=>portalClick(btn)));
+  function inspectObject(btn){var key=btn.dataset.object;if(roomNow!==key){showToast('Enter this room first.');return}if(!openClues.has(key)){showToast('This clue is still hidden.');return}if(done.has(key)){showToast('You already found this clue.');return}var point=cluePoints[key];moveAt(point[0],point[1]);setTimeout(()=>showTask(key,btn),550)}
+  document.querySelectorAll('.clue-object').forEach(btn=>btn.addEventListener('click',()=>inspectObject(btn)));
+  function showTask(key,objectButton){var t=tasks[key];if(!t||done.has(key))return;selected={};$('#roomIcon').textContent=t.icon;$('#roomTitle').textContent=t.title;$('#roomSub').textContent=t.skill;$('#modalBody').innerHTML=`<div class="challenge-layout"><div class="challenge-content"><div class="note-meta"><span class="evidence-tag">FOUND CLUE</span><span class="case-stamp">CASE NOTE</span></div><div class="note-headline"><span class="note-doodle">📌</span><p class="instruction">${t.prompt}</p></div><div class="model"><b>Example</b><br>${t.model}</div><div class="task-area" id="taskArea"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="complete-row"><span class="help">Answer aloud. Try again if needed.</span><button class="btn primary" id="doneBtn">Collect clue</button></div></div></div>`;renderTask(t);var wrap=$('#modalWrap'),map=$('#map').getBoundingClientRect(),r=objectButton.getBoundingClientRect(),x=(r.left+r.width/2-map.left)/map.width;wrap.classList.remove('note-left','note-right');wrap.classList.add(x<.5?'note-right':'note-left');wrap.classList.add('open');$('#doneBtn').onclick=()=>complete(key)}
+  var oldComplete=window.complete;
+  window.complete=function(key){var wasDone=done.has(key);oldComplete(key);if(!wasDone&&done.has(key)){unlockAfter(key);if(done.size>=2&&!grandpaAwake)wakeGrandpa();if(done.size===8)setTimeout(()=>showFinish(),1000)}};
+  function toggleHide(key){var spot=key||roomNow;if(hidePoints[spot]&&roomNow===spot){hidden=!hidden;player.classList.toggle('is-hidden',hidden);showToast(hidden?'You are hiding.':'You are back in the room.')}else showToast('Find a hiding place first.')}
+  window.toggleHide=toggleHide;
+  document.querySelectorAll('.hide-spot').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.hide!==roomNow){showToast('Move to this hiding place first.');return}moveAt(hidePoints[roomNow][0],hidePoints[roomNow][1]);setTimeout(()=>toggleHide(roomNow),350)}));
+  function wakeGrandpa(){grandpaAwake=true;grandpa.classList.remove('asleep');grandpa.classList.add('awake');grandpa.setAttribute('aria-label','Grandpa walking around');$('#mood').textContent='👀';$('#neighborBubble').textContent='Grandpa woke up! Keep out of sight.';$('#neighborBubble').classList.add('show');showToast('Grandpa woke up! Hide when he gets close.');setTimeout(()=>$('#neighborBubble').classList.remove('show'),2400);patrolTimer=setInterval(patrolGrandpa,4500)}
+  function patrolGrandpa(){if(!grandpaAwake)return;var stop=route[grandpaIndex++%route.length];grandpaRoom=stop.room;grandpa.classList.add('is-moving');grandpa.style.left=stop.x+'%';grandpa.style.top=stop.y+'%';grandpa.style.right='auto';grandpa.style.transform=stop.x<30?'scaleX(-1)':'';$('#mood').textContent='👣';setTimeout(()=>grandpa.classList.remove('is-moving'),1000);if(grandpaRoom===roomNow&&!hidden){showToast('Grandpa is nearby. Hide!');setTimeout(()=>{if(grandpaRoom===roomNow&&!hidden)catchPlayer()},2400)}}
+  function catchPlayer(){hidden=false;player.classList.remove('is-hidden');roomNow='hall';$('#modalWrap').classList.remove('open');moveAt(entries.hall[0],entries.hall[1]);grandpa.classList.add('caught');showToast('Grandpa spotted you! Try again from the hall.');$('#mood').textContent='😮';setTimeout(()=>grandpa.classList.remove('caught'),900)}
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modalWrap').classList.contains('open'))$('#modalWrap').classList.remove('open')});
+  $('#enterGame').onclick=function(){begin();roomNow='hall';moveAt(entries.hall[0],entries.hall[1]);setDoorStates()};
+  setDoorStates();
+})();
+</script>
 </body>
 </html>
-
