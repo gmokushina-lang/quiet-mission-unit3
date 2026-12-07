@@ -88,7 +88,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .modal-body{position:relative;padding:14px 18px 18px;background:repeating-linear-gradient(180deg,#fffaf0 0,#fffaf0 28px,#e7dcc6 29px,#fffaf0 30px);color:#173546}
 .challenge-layout{display:block;min-height:0;max-height:none}.challenge-art{display:none}
 .note-meta{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;color:#5e7576;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-.note-meta .evidence-tag{padding:5px 8px;border-radius:999px;background:#e8f4e7;color:#28705b;border:1px solid #cce6cf}
+.note-meta .evidence-tag{padding:5px 8px;border-radius:6px 12px 6px 12px;background:#d9f1e5;color:#28705b;border:1px solid #a6d9bd;box-shadow:2px 3px 0 #c6dccb;transform:rotate(-2deg)}
 .note-headline{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}.note-doodle{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#dff3ea;color:#146e67;font-size:21px;box-shadow:2px 3px 0 #c9ded4}
 .instruction{color:#173546;font-size:16px;line-height:1.42;letter-spacing:0;margin:0;font-weight:850}
 .model{padding:11px 12px;background:#fff0b8;border:1px solid #f0d477;border-left:4px solid #ecae42;border-radius:9px;color:#45535a;margin:0 0 13px;font-size:14px;box-shadow:1px 3px 0 #dec988;transform:rotate(-.25deg)}
@@ -118,6 +118,12 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .task-area{gap:7px}.task-area>div[style]{padding:8px 10px;font-size:13px}
 .complete-row{margin-top:8px;padding-top:8px}.help{font-size:10px}
 .modal-wrap.note-left{left:20px;right:auto}.modal-wrap.note-right{left:auto;right:20px}
+.modal{background-image:linear-gradient(90deg,transparent 0 30px,#efb7a966 31px,#efb7a966 32px,transparent 33px),repeating-linear-gradient(180deg,#fff9e9 0,#fff9e9 28px,#dfd2b8 29px,#fff9e9 30px)}
+.modal-body{background:transparent}
+.modal:before{content:"";position:sticky;display:block;margin:-1px auto -18px;top:0;width:104px;height:20px;background:#83b8b2ba;transform:rotate(-3deg);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);box-shadow:0 2px 4px #654c2330}
+.note-headline{position:relative;padding:11px 10px 11px 0;border-bottom:1px dashed #bba67c}
+.note-headline:after{content:"CASE NOTE";position:absolute;right:1px;top:-2px;padding:4px 7px;border:2px solid #d87c61;color:#bb563f;border-radius:4px;font-size:9px;font-weight:1000;letter-spacing:.11em;transform:rotate(5deg);opacity:.84}
+.note-doodle{background:#e2f1e7;border:1px solid #b9d8c5;box-shadow:2px 3px 0 #c9d9c9}
 .player{z-index:13;transition:left .2s linear,top .2s linear,transform .15s}
 .player.is-walking{animation:walkBounce .18s ease-in-out infinite alternate}
 @keyframes walkBounce{to{translate:0 -4px}}
@@ -162,7 +168,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
   </div>
   <div class="footer">Unit 3 review · Speak your answers aloud</div>
 </main>
-<div class="starter" id="starter"><div class="startbox"><img src="assets/stepa.png" alt="Stepa is ready for the mission"><div><div class="eyebrow">UNIT 3 · ADVENTURE MODE</div><h1>Quiet Mission</h1><p>Find Sally’s routine tokens around the apartment. Practise time, days of the week, Present Simple and space vocabulary as you help her get ready for a spacewalk.</p><p><b>How to play:</b> choose a numbered area, complete the speaking task and collect its token. You can take another try whenever you need.</p><button class="btn primary" id="enterGame">Enter the apartment</button></div></div></div>
+<div class="starter" id="starter"><div class="startbox"><img src="assets/stepa.png" alt="Stepa is ready for the mission"><div><div class="eyebrow">UNIT 3 · ADVENTURE MODE</div><h1>Quiet Mission</h1><p>Walk Stepa through the apartment. Search for clues and help Sally get ready for her spacewalk.</p><p><b>How to play:</b> move with the arrow keys or WASD, or drag Stepa with the mouse. Find a glowing clue, read the note and complete the task aloud.</p><button class="btn primary" id="enterGame">Enter the apartment</button></div></div></div>
 <div class="modal-wrap" id="modalWrap"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div class="room-icon" id="roomIcon">🏠</div><div><h2 id="roomTitle">Mission</h2><p id="roomSub">Unit 3</p></div><button class="x" id="closeModal" aria-label="Close">×</button></div><div class="modal-body" id="modalBody"></div></section></div>
 <script>
 const tasks={
@@ -227,7 +233,7 @@ function walkLoop(ts){
   }
   walkFrame=requestAnimationFrame(walkLoop);
 }
-addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d','W','A','S','D'].includes(e.key)){const target=e.target;if(target?.matches('input,textarea,select,button'))return;walkKeys.add(e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase());e.preventDefault();if(!walkFrame)walkFrame=requestAnimationFrame(walkLoop)}});
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d','W','A','S','D'].includes(e.key)){const target=e.target;if(target?.matches('input,textarea,select,[contenteditable="true"]'))return;walkKeys.add(e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase());e.preventDefault();if(!walkFrame)walkFrame=requestAnimationFrame(walkLoop)}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase();walkKeys.delete(k)});
 addEventListener('blur',()=>walkKeys.clear());
 const stepa=$('#player');let draggingPlayer=false;
