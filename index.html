@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiet Mission · Unit 3</title>
@@ -64,6 +64,68 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 <style>
 .hotspot span,.floor-tag{display:none!important}
 </style>
+<style>
+/* In-world evidence notes and walk controls */
+.board-head span:first-child{font-size:11px}
+.board-head span:last-child{opacity:1;color:#a8f4e3}
+.hotspot{border:0!important;background:transparent!important;box-shadow:none!important}
+.hotspot::after{content:"🔎";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(34px,4vw,52px);height:clamp(34px,4vw,52px);display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;background:#102e38c9;font-size:clamp(19px,2.1vw,28px);box-shadow:0 6px 20px #0006;animation:clueGlow 2.4s ease-in-out infinite}
+.hotspot:hover::after,.hotspot:focus-visible::after{background:#ffcf74;color:#13313b;transform:translate(-50%,-50%) scale(1.13)}
+.hotspot.done::after{content:"✓";background:#22be94;color:#062e32;animation:none;font-weight:1000;font-size:24px}
+.hotspot .dot{z-index:1;right:calc(50% - 32px);top:calc(50% - 28px);width:22px;height:22px;font-size:11px}
+@keyframes clueGlow{50%{box-shadow:0 0 0 8px #46e9cf16,0 6px 20px #0006;filter:brightness(1.18)}}
+.player{z-index:13;transition:left .85s cubic-bezier(.2,.8,.2,1),top .85s cubic-bezier(.2,.8,.2,1),transform .18s}
+.player.is-walking{animation:footstep .22s ease-in-out infinite alternate}
+@keyframes footstep{to{translate:0 -4px}}
+.modal-wrap{position:fixed;inset:84px 18px 86px auto;width:min(450px,43vw);height:auto;padding:0;display:none;place-items:stretch;background:transparent;backdrop-filter:none;pointer-events:none;z-index:14}
+.modal-wrap.open{display:flex}
+.modal{width:100%;height:100%;max-height:100%;overflow:auto;pointer-events:auto;border-radius:20px 20px 24px 20px;background:#fff9e9;color:#173546;border:1px solid #fff3c4;box-shadow:0 18px 52px #03101975;transform:rotate(.15deg)}
+.modal:before{content:"";position:absolute;left:50%;top:-1px;z-index:2;width:112px;height:19px;transform:translateX(-50%);background:#d9bd76a8;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);opacity:.85}
+.modal-head{position:sticky;top:0;z-index:3;padding:22px 18px 14px;background:linear-gradient(120deg,#f6d982,#ffeaae);color:#183949;border-bottom:1px dashed #bb9654;gap:11px}
+.room-icon{width:42px;height:42px;flex:none;background:#fff8;border:1px solid #fff;border-radius:14px;color:#0f756d;font-size:22px}
+.modal-head h2{color:#183949;font-size:19px;line-height:1.15}.modal-head p{color:#587077;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.x{background:#fff9;color:#314c54;border:1px solid #ffffff;width:34px;height:34px;font-size:20px}
+.modal-body{position:relative;padding:14px 18px 18px;background:repeating-linear-gradient(180deg,#fffaf0 0,#fffaf0 28px,#e7dcc6 29px,#fffaf0 30px);color:#173546}
+.challenge-layout{display:block;min-height:0;max-height:none}.challenge-art{display:none}
+.note-meta{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;color:#5e7576;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.note-meta .evidence-tag{padding:5px 8px;border-radius:999px;background:#e8f4e7;color:#28705b;border:1px solid #cce6cf}
+.note-headline{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}.note-doodle{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#dff3ea;color:#146e67;font-size:21px;box-shadow:2px 3px 0 #c9ded4}
+.instruction{color:#173546;font-size:16px;line-height:1.42;letter-spacing:0;margin:0;font-weight:850}
+.model{padding:11px 12px;background:#fff0b8;border:1px solid #f0d477;border-left:4px solid #ecae42;border-radius:9px;color:#45535a;margin:0 0 13px;font-size:14px;box-shadow:1px 3px 0 #dec988;transform:rotate(-.25deg)}
+.task-area{gap:9px}.task-area>div[style]{margin:0!important;padding:10px 11px;border:1px solid #e6ddc9;border-radius:11px;background:#ffffffd9;color:#183748;font-size:15px;line-height:1.45;box-shadow:0 3px 8px #40301812}
+.choices{gap:6px;margin-top:6px}.choice{background:#fff;border:1px solid #d6e0d9;color:#254957;border-radius:10px;padding:7px 10px;min-height:38px;font-size:14px}.choice:hover{border-color:#39aa9d;background:#e8f8ef}.choice.selected{border-color:#1aa888;background:#dff6e9;color:#15564d;box-shadow:0 0 0 2px #30b7951e}
+.line-input,.match-select{background:#fffdf6;color:#173546;border-color:#d6c9aa}.match-select option{background:#fffdf6;color:#173546}
+.order-list{gap:7px}.order-item{background:#fff;border:1px solid #dfd6c2;border-radius:10px;padding:8px 10px;color:#264957;font-size:13px;box-shadow:0 2px 4px #40301810}.mini{background:#edf5ee;color:#315653;border:1px solid #cdded3}
+.activity-note{font-size:13px;color:#65797b;margin:5px 0}.feedback{min-height:20px;font-size:14px}.complete-row{margin-top:10px;padding-top:9px;border-color:#dfd3b8;gap:8px}.help{font-size:12px;color:#637779}.primary{background:linear-gradient(120deg,#1caa99,#137d91);box-shadow:0 3px 0 #0b5563;color:white}.gold{background:linear-gradient(120deg,#fbd46f,#f4a24e);box-shadow:0 3px 0 #a85e39;color:#182a34}
+.finish{padding:0;color:#173546}.finish h2{color:#173546;font-size:18px}.finish p{color:#50696e;font-size:13px}.finish .sentence-starters{grid-template-columns:1fr;gap:6px}.finish .sentence-starters span{padding:7px 9px;background:#ffffffd9;border:1px solid #e6ddc9;color:#244955;border-radius:9px;font-size:12px}
+@media(max-width:800px){.modal-wrap{inset:74px 12px 70px auto;width:min(420px,55vw)}.board-head{max-width:68vw}.board-head span:last-child{display:block}}
+@media(max-width:560px){.modal-wrap{inset:68px 8px 61px auto;width:calc(100vw - 16px)}.modal{transform:none;border-radius:18px}.modal-head{padding:20px 14px 11px}.modal-body{padding:11px 14px 14px}.note-headline{gap:8px}.instruction{font-size:15px}.model{font-size:11px}.task-area>div[style]{font-size:13px}.choice{font-size:12px;padding:6px 8px;min-height:33px}.hotspot::after{width:31px;height:31px;font-size:17px}.hotspot .dot{width:19px;height:19px;right:calc(50% - 27px);top:calc(50% - 24px)}}
+</style>
+<style>
+/* Scene-first clue notes: keep the apartment visible while playing */
+.board-head span:first-child{font-size:10px;letter-spacing:.08em}
+.board-head span:last-child{font-size:10px;color:#b9f4e3;opacity:1}
+.modal-wrap{inset:82px 20px 88px auto;width:min(440px,40vw);padding:0;place-items:stretch;background:transparent!important;backdrop-filter:none!important;pointer-events:none;z-index:14}
+.modal-wrap.open{display:flex}
+.modal{position:relative;width:100%;height:100%;max-height:100%;border-radius:8px 18px 17px 8px;overflow:auto;pointer-events:auto;background:#fff9e9;color:#173546;border:1px solid #fff4d1;box-shadow:0 20px 55px #02090ba8;transform:rotate(.25deg)}
+.modal:after{content:"";position:fixed;inset:0 auto 0 -7px;width:8px;background:repeating-linear-gradient(180deg,#efbd5e 0 7px,transparent 7px 15px);opacity:.8}
+.modal-head{position:sticky;top:0;z-index:3;padding:17px 16px 12px;background:linear-gradient(120deg,#f6d982,#ffeaae);color:#183949;border-bottom:1px dashed #bb9654}
+.modal-head h2{color:#183949;font-size:18px}.modal-head p{color:#587077;font-size:10px}
+.modal-body{padding:13px 15px 15px;background:repeating-linear-gradient(180deg,#fffaf0 0,#fffaf0 28px,#e7dcc6 29px,#fffaf0 30px)}
+.challenge-layout{display:block;min-height:0;max-height:none}.challenge-art{display:none}.challenge-content{padding:0;overflow:visible}
+.instruction{font-size:15px;line-height:1.4;color:#173546;margin:0 0 10px}
+.model{font-size:12px;padding:10px 11px;margin:0 0 11px;background:#fff0b8;border-color:#f0d477;color:#45535a}
+.task-area{gap:7px}.task-area>div[style]{padding:8px 10px;font-size:13px}
+.complete-row{margin-top:8px;padding-top:8px}.help{font-size:10px}
+.modal-wrap.note-left{left:20px;right:auto}.modal-wrap.note-right{left:auto;right:20px}
+.player{z-index:13;transition:left .2s linear,top .2s linear,transform .15s}
+.player.is-walking{animation:walkBounce .18s ease-in-out infinite alternate}
+@keyframes walkBounce{to{translate:0 -4px}}
+.hotspot{cursor:pointer}
+.hotspot::after{cursor:pointer}
+@media(max-width:800px){.modal-wrap{inset:78px 12px 78px auto;width:min(400px,46vw)}.modal-wrap.note-left{left:12px;right:auto}.modal-wrap.note-right{left:auto;right:12px}}
+@media(max-width:560px){.modal-wrap,.modal-wrap.note-left,.modal-wrap.note-right{inset:auto 8px 60px 8px;width:auto;height:min(53dvh,440px)}.modal{transform:none;border-radius:15px;box-shadow:0 12px 40px #02090b99}.modal-head{padding:14px 13px 9px}.modal-body{padding:10px 12px 12px}.instruction{font-size:14px}.model{font-size:13px}.task-area>div[style]{font-size:13px}.choice{font-size:13px;padding:6px 8px;min-height:34px}.player{width:54px}}
+</style>
 </head>
 <body>
 <main class="shell">
@@ -73,7 +135,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
   </header>
   <div class="layout">
     <section class="board">
-      <div class="board-head"><span>APARTMENT · CHOOSE A MISSION</span><span>SELECT A NUMBERED AREA</span></div>
+      <div class="board-head"><span>MOVE · ARROWS / WASD</span><span>FIND THE CLUES</span></div>
       <div class="map" id="map">
         <img class="bg" src="assets/apartment.png" alt="A cutaway apartment with several floors">
         <div class="shade"></div>
@@ -141,6 +203,49 @@ function movePlayer(btn){const box=$('#map').getBoundingClientRect(),r=btn.getBo
 function advanceNeighbor(){const route=[[51,52],[82,79],[25,51],[72,19],[15,80],[85,51],[50,19],[31,80]];const sayings=['Shh… is someone in the apartment?','I thought I heard something. I’ll check the kitchen…','Hey! Who’s in there?','I should check by the stairs…','I heard something again!','I’ll take a look in the living room…','Is someone upstairs?','All quiet. I’ll keep looking.'];const i=(roomVisits-1)%route.length,[x,y]=route[i],neighbor=$('#neighbor'),bubble=$('#neighborBubble');neighbor.classList.add('is-moving');neighbor.style.left=`${x}%`;neighbor.style.top=`${y}%`;neighbor.style.right='auto';neighbor.style.transform=x<35?'scaleX(-1)':'scaleX(1)';bubble.textContent=sayings[i];bubble.style.left=`${Math.min(69,Math.max(5,x+6))}%`;bubble.style.top=`${Math.max(2,y-9)}%`;bubble.classList.add('show');$('#mood').textContent=roomVisits%3===0?'😳':'👀';for(let j=1;j<=4;j++)$(`#n${j}`).classList.toggle('on',j<=Math.min(4,roomVisits));setTimeout(()=>{neighbor.classList.remove('is-moving');bubble.classList.remove('show');},2300);}
 function update(){const n=done.size;$('#count').textContent=n;$('#progress').style.width=`${n/8*100}%`;if(n===8){$('#missionEyebrow').textContent='FINAL MISSION';$('#missionTitle').textContent='Sally’s schedule is ready!';$('#missionText').textContent='Tell Sally’s story and ask her a few questions.';$('#startMission').textContent='Tell the story';$('#startMission').onclick=showFinish;} }
 function showFinish(){begin();$('#roomIcon').textContent='🚀';$('#roomTitle').textContent='Tell Sally’s day';$('#roomSub').textContent='Final mission · speaking';$('#modalBody').innerHTML=`<div class="finish"><h2>Tell Sally’s day</h2><p>Use the prompts to tell the story in your own words. Then ask Sally questions and answer in full sentences.</p><div class="sentence-starters"><span>Sally wakes up at…</span><span>She has a shower before…</span><span>She has breakfast at…</span><span>She always / sometimes / never…</span><span>On … she catches the bus.</span><span>She works at the Space Station.</span><span>She puts on her spacesuit.</span><span>Everything floats in space.</span></div><div class="model"><b>Ask Sally:</b> What time does she wake up? · What does she do before breakfast? · How often does she watch films? · Where does she work?</div><label class="activity-note"><input type="checkbox" id="saidStory"> I told 6–8 sentences and asked at least two questions.</label><div class="complete-row"><span class="help">Your teacher can confirm the speaking task.</span><button class="btn gold" id="finishBtn">Finish mission</button></div></div>`;$('#modalWrap').classList.add('open');$('#finishBtn').onclick=()=>{if(!$('#saidStory').checked){alert('Check this after you finish the speaking task.');return}$('#modalWrap').classList.remove('open');$('#missionTitle').textContent='Mission complete!';$('#missionText').textContent='Sally is ready for her spacewalk. Great work!';$('#missionEyebrow').textContent='WELL DONE';$('#startMission').textContent='View the ending';};}
+</script>
+<script>
+// Let the player walk freely through the apartment; clue cards stay in the scene.
+const walkKeys=new Set();let walkFrame=0,lastWalk=0;
+function movePlayer(btn){
+  const map=$('#map').getBoundingClientRect(),r=btn.getBoundingClientRect();
+  const x=((r.left+r.width/2-map.left)/map.width)*100;
+  const y=((r.top+r.height/2-map.top)/map.height)*100;
+  const p=$('#player');p.classList.add('is-walking');
+  p.style.left=`${Math.max(3,Math.min(91,x-3))}%`;p.style.top=`${Math.max(4,Math.min(78,y-11))}%`;
+  setTimeout(()=>p.classList.remove('is-walking'),900);
+}
+function walkLoop(ts){
+  if(!walkKeys.size){walkFrame=0;lastWalk=0;$('#player')?.classList.remove('is-walking');return}
+  if(!lastWalk)lastWalk=ts;const dt=Math.min(40,ts-lastWalk);lastWalk=ts;
+  const p=$('#player'),map=$('#map');if(p&&map){const m=map.getBoundingClientRect(),pr=p.getBoundingClientRect();let x=parseFloat(p.style.left)||8,y=parseFloat(p.style.top)||73;const speed=0.018*dt;
+    if(walkKeys.has('ArrowLeft')||walkKeys.has('a')){x-=speed;p.style.transform='scaleX(-1)'}
+    if(walkKeys.has('ArrowRight')||walkKeys.has('d')){x+=speed;p.style.transform='scaleX(1)'}
+    if(walkKeys.has('ArrowUp')||walkKeys.has('w'))y-=speed;
+    if(walkKeys.has('ArrowDown')||walkKeys.has('s'))y+=speed;
+    p.style.left=`${Math.max(1,Math.min(93,x))}%`;p.style.top=`${Math.max(3,Math.min(82,y))}%`;p.classList.add('is-walking');
+  }
+  walkFrame=requestAnimationFrame(walkLoop);
+}
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d','W','A','S','D'].includes(e.key)){const target=e.target;if(target?.matches('input,textarea,select,button'))return;walkKeys.add(e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase());e.preventDefault();if(!walkFrame)walkFrame=requestAnimationFrame(walkLoop)}});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase().startsWith('arrow')?e.key:e.key.toLowerCase();walkKeys.delete(k)});
+addEventListener('blur',()=>walkKeys.clear());
+const stepa=$('#player');let draggingPlayer=false;
+stepa.addEventListener('pointerdown',e=>{draggingPlayer=true;stepa.setPointerCapture(e.pointerId);stepa.classList.add('is-walking');e.preventDefault()});
+stepa.addEventListener('pointermove',e=>{if(!draggingPlayer)return;const r=$('#map').getBoundingClientRect();stepa.style.left=`${Math.max(1,Math.min(93,(e.clientX-r.left)/r.width*100-3))}%`;stepa.style.top=`${Math.max(3,Math.min(82,(e.clientY-r.top)/r.height*100-8))}%`});
+function stopDragging(){draggingPlayer=false;stepa.classList.remove('is-walking')}
+stepa.addEventListener('pointerup',stopDragging);stepa.addEventListener('pointercancel',stopDragging);
+function openRoom(key){
+  const t=tasks[key];if(!t)return;selected={};begin();const b=$(`.hotspot[data-room="${key}"]`);
+  $$('.hotspot').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  $('#roomIcon').textContent='🔎';$('#roomTitle').textContent=t.title;roomVisits++;advanceNeighbor();
+  $('#roomSub').textContent=`CLUE ${String(roomVisits).padStart(2,'0')} · ${t.skill}`;
+  $('#modalBody').innerHTML=`<div class="challenge-layout"><div class="challenge-content"><div class="note-meta"><span class="evidence-tag">EVIDENCE NOTE</span><span>CLUE ${String(roomVisits).padStart(2,'0')}</span></div><p class="instruction">${t.prompt}</p><div class="model"><b>Example</b><br>${t.model}</div><div class="task-area" id="taskArea"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="complete-row"><span class="help">Answer aloud. Try again if needed.</span><button class="btn primary" id="doneBtn">Collect clue</button></div></div></div>`;
+  renderTask(t);const wrap=$('#modalWrap');wrap.classList.remove('note-left','note-right','open');
+  const map=$('#map').getBoundingClientRect(),r=b.getBoundingClientRect();const roomX=(r.left+r.width/2-map.left)/map.width;
+  wrap.classList.add(roomX<.5?'note-right':'note-left');$('#doneBtn').onclick=()=>complete(key);movePlayer(b);
+  setTimeout(()=>wrap.classList.add('open'),800);
+}
 </script>
 </body>
 </html>
