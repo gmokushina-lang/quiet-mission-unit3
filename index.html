@@ -122,7 +122,8 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .modal-body{background:transparent}
 .modal:before{content:"";position:sticky;display:block;margin:-1px auto -18px;top:0;width:104px;height:20px;background:#83b8b2ba;transform:rotate(-3deg);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);box-shadow:0 2px 4px #654c2330}
 .note-headline{position:relative;padding:11px 10px 11px 0;border-bottom:1px dashed #bba67c}
-.note-headline:after{content:"CASE NOTE";position:absolute;right:1px;top:-14px;padding:4px 7px;border:2px solid #d87c61;color:#bb563f;border-radius:4px;font-size:9px;font-weight:1000;letter-spacing:.11em;transform:rotate(5deg);opacity:.84}
+.note-headline:after{content:none}
+.case-stamp{padding:3px 6px;border:2px solid #d87c61;color:#bb563f;border-radius:4px;font-size:9px;font-weight:1000;letter-spacing:.08em;transform:rotate(3deg);white-space:nowrap;opacity:.9}
 .note-doodle{background:#e2f1e7;border:1px solid #b9d8c5;box-shadow:2px 3px 0 #c9d9c9}
 .player{z-index:13;transition:left .2s linear,top .2s linear,transform .15s}
 .player.is-walking{animation:walkBounce .18s ease-in-out infinite alternate}
@@ -246,7 +247,7 @@ function openRoom(key){
   $$('.hotspot').forEach(x=>x.classList.remove('active'));b.classList.add('active');
   $('#roomIcon').textContent='🔎';$('#roomTitle').textContent=t.title;roomVisits++;advanceNeighbor();
   $('#roomSub').textContent=`CLUE ${String(roomVisits).padStart(2,'0')} · ${t.skill}`;
-  $('#modalBody').innerHTML=`<div class="challenge-layout"><div class="challenge-content"><div class="note-meta"><span class="evidence-tag">EVIDENCE NOTE</span><span>CLUE ${String(roomVisits).padStart(2,'0')}</span></div><div class="note-headline"><span class="note-doodle">🔎</span><p class="instruction">${t.prompt}</p></div><div class="model"><b>Example</b><br>${t.model}</div><div class="task-area" id="taskArea"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="complete-row"><span class="help">Answer aloud. Try again if needed.</span><button class="btn primary" id="doneBtn">Collect clue</button></div></div></div>`;
+  $('#modalBody').innerHTML=`<div class="challenge-layout"><div class="challenge-content"><div class="note-meta"><span class="evidence-tag">EVIDENCE NOTE</span><span>CLUE ${String(roomVisits).padStart(2,'0')}</span><span class="case-stamp">CASE NOTE</span></div><div class="note-headline"><span class="note-doodle">🔎</span><p class="instruction">${t.prompt}</p></div><div class="model"><b>Example</b><br>${t.model}</div><div class="task-area" id="taskArea"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="complete-row"><span class="help">Answer aloud. Try again if needed.</span><button class="btn primary" id="doneBtn">Collect clue</button></div></div></div>`;
   renderTask(t);const wrap=$('#modalWrap');wrap.classList.remove('note-left','note-right','open');
   const map=$('#map').getBoundingClientRect(),r=b.getBoundingClientRect();const roomX=(r.left+r.width/2-map.left)/map.width;
   wrap.classList.add(roomX<.5?'note-right':'note-left');$('#doneBtn').onclick=()=>complete(key);movePlayer(b);
